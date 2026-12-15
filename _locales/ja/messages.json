@@ -35,6 +35,27 @@
   "settings_general_lang_en": {
     "message": "English"
   },
+  "settings_general_theme_label": {
+    "message": "カラーテーマ"
+  },
+  "settings_general_theme_desc": {
+    "message": "AtCoder・エディタ・設定画面の配色を切り替えます（即時反映）。"
+  },
+  "settings_general_theme_light": {
+    "message": "ライト"
+  },
+  "settings_general_theme_dark": {
+    "message": "ダーク"
+  },
+  "settings_general_theme_auto": {
+    "message": "自動 (OS設定に連動)"
+  },
+  "settings_general_darkPages_label": {
+    "message": "AtCoder ページのダークモード"
+  },
+  "settings_general_darkPages_desc": {
+    "message": "ダークモード有効時、AtCoder の問題文や各ページもダーク表示にします。OFFにするとエディタと設定画面のみダーク表示になります。"
+  },
   "settings_general_ratio_label": {
     "message": "分割比率のデフォルト値"
   },
@@ -271,6 +292,12 @@
   },
   "settings_toast_panelState": {
     "message": "サイドパネルの初期状態を更新しました"
+  },
+  "settings_toast_themeSaved": {
+    "message": "カラーテーマを変更しました"
+  },
+  "settings_toast_darkPagesSaved": {
+    "message": "AtCoder ページのダークモード設定を更新しました"
   },
   "editor_login_warning_title": {
     "message": "AtCoderへのログインが必要です"

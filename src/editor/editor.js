@@ -981,6 +981,9 @@ impl UnionFind {
           chrome.storage.local.set({ 'settings:last_selected_language': currentLanguageId });
         }
 
+        // Apply theme immediately (even before Monaco loads or when logged out)
+        applyEditorTheme(Boolean(e.data.isDark));
+
         // Check if user is logged in (languages list would be empty if not logged in)
         const loginWarning = document.getElementById('login-warning');
         const editorContainer = document.getElementById('editor-container');
@@ -1035,6 +1038,10 @@ impl UnionFind {
         if (editor) {
           editor.layout();
         }
+        break;
+
+      case 'theme-change':
+        applyEditorTheme(Boolean(e.data.isDark));
         break;
 
       case 'toggle-console':
@@ -1777,9 +1784,20 @@ impl UnionFind {
     }
   }
 
+  function applyEditorTheme(isDark) {
+    document.body.className = isDark ? 'vs-dark-theme' : 'vs-theme';
+    if (
+      typeof monaco !== 'undefined' &&
+      monaco.editor &&
+      typeof monaco.editor.setTheme === 'function'
+    ) {
+      monaco.editor.setTheme(isDark ? 'vs-dark' : 'vs');
+    }
+  }
+
   function initMonaco(isDark) {
     // Set theme class on body to prevent styling overrides
-    document.body.className = isDark ? 'vs-dark-theme' : 'vs-theme';
+    applyEditorTheme(isDark);
 
     // Configure Monaco Loader
     require.config({ paths: { vs: '../../lib/monaco/vs' } });
@@ -1833,7 +1851,7 @@ impl UnionFind {
           editor = monaco.editor.create(document.getElementById('editor-container'), {
             value: codeValue,
             language: getMonacoLanguage(mode),
-            theme: isDark ? 'vs-dark' : 'vs',
+            theme: document.body.classList.contains('vs-dark-theme') ? 'vs-dark' : 'vs',
             readOnly: !currentLanguageId, // Read-only if no language selected
             automaticLayout: false, // We control it via message events
 

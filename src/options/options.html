@@ -232,6 +232,35 @@
                 </div>
               </div>
 
+              <!-- Theme Mode Setting -->
+              <div class="setting-item">
+                <div class="setting-info">
+                  <label for="theme-mode" data-i18n="settings_general_theme_label">カラーテーマ / Color Theme</label>
+                  <p class="setting-description" data-i18n="settings_general_theme_desc">AtCoder・エディタ・設定画面の配色を切り替えます（即時反映）。</p>
+                </div>
+                <div class="setting-control">
+                  <select id="theme-mode" class="form-control">
+                    <option value="light" data-i18n="settings_general_theme_light">ライト / Light</option>
+                    <option value="dark" data-i18n="settings_general_theme_dark">ダーク / Dark</option>
+                    <option value="auto" data-i18n="settings_general_theme_auto">自動 (OS設定に連動) / Auto</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Dark Mode for AtCoder Pages Toggle -->
+              <div class="setting-item">
+                <div class="setting-info">
+                  <label for="dark-atcoder-pages" data-i18n="settings_general_darkPages_label">AtCoder ページのダークモード</label>
+                  <p class="setting-description" data-i18n="settings_general_darkPages_desc">ダークモード有効時、AtCoder の問題文や各ページもダーク表示にします。OFFにするとエディタと設定画面のみダーク表示になります。</p>
+                </div>
+                <div class="setting-control">
+                  <label class="switch">
+                    <input type="checkbox" id="dark-atcoder-pages" checked>
+                    <span class="slider round"></span>
+                  </label>
+                </div>
+              </div>
+
               <!-- Split Ratio Setting -->
               <div class="setting-item">
                 <div class="setting-info">
@@ -624,6 +653,7 @@
     </div>
   </div>
 
+  <script src="../lib/theme.js"></script>
   <script src="../lib/i18n.js"></script>
   <script src="../lib/tag-constants.js"></script>
   <script src="../lib/dashboard-stats.js"></script>

@@ -1,8 +1,13 @@
 [
   {
+    "version": "1.9.0",
+    "date": "2026-12-15",
+    "content": "### Added\r\n- **ダークモード機能（VS Code Dark+ ベース）**: AtCoder サイト全体（`https://atcoder.jp/*`）・Monaco エディタ（ツールバー・テスト結果コンソール含む）・設定画面を一貫した目に優しいダークパレットに対応（[#38](https://github.com/rikutoyamada01/atcoder-workspace/issues/38)）\r\n- **テーマ設定 & 即時反映**: 設定画面「一般設定」タブにカラーテーマ選択（`ライト` / `ダーク` / `自動 (OS設定に連動)`）と「AtCoder ページのダークモード」個別ON/OFFトグルを追加し、リロードなしで即時反映\r\n- **白画面フラッシュ（FOUC）防止 & 視認性配慮**: `document_start` でのテーマ適用、問題文の透過図表保護、提出ソースコード（`prettyprint`）・順位表・レーティング色の暗背景向け最適化を実装"
+  },
+  {
     "version": "1.8.2",
     "date": "2026-11-01",
-    "content": "### Added\n- feat(editor): Codonデフォルトテンプレートの簡略化とMonaco autoIndentのadvanced化 ([#35](https://github.com/rikutoyamada01/atcoder-workspace/pull/35))\n- feat: add Codon language support ([#34](https://github.com/rikutoyamada01/atcoder-workspace/pull/34))\n\n### Fixed\n- refactor(editor): 言語判定とスニペットインポートの辞書ルックアップ化（部分一致誤爆の解消） ([#36](https://github.com/rikutoyamada01/atcoder-workspace/pull/36))"
+    "content": "### Added\r\n- feat(editor): Codonデフォルトテンプレートの簡略化とMonaco autoIndentのadvanced化 ([#35](https://github.com/rikutoyamada01/atcoder-workspace/pull/35))\r\n- feat: add Codon language support ([#34](https://github.com/rikutoyamada01/atcoder-workspace/pull/34))\r\n\r\n### Fixed\r\n- refactor(editor): 言語判定とスニペットインポートの辞書ルックアップ化（部分一致誤爆の解消） ([#36](https://github.com/rikutoyamada01/atcoder-workspace/pull/36))"
   },
   {
     "version": "1.8.1",

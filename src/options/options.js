@@ -10,6 +10,8 @@
 document.addEventListener('DOMContentLoaded', async () => {
   // Elements
   const displayLanguageSelect = document.getElementById('display-language');
+  const themeModeSelect = document.getElementById('theme-mode');
+  const darkAtCoderPagesInput = document.getElementById('dark-atcoder-pages');
   const splitRatioInput = document.getElementById('split-ratio');
   const splitRatioValue = document.getElementById('split-ratio-value');
   const resetRatioBtn = document.getElementById('reset-ratio-btn');
@@ -48,6 +50,39 @@ document.addEventListener('DOMContentLoaded', async () => {
   // State Variables
   let customSnippets = [];
   let editingSnippetId = null;
+  let currentThemeMode = 'light';
+
+  const Theme =
+    (typeof window !== 'undefined' && window.AtCoderWorkspaceTheme) ||
+    (typeof window !== 'undefined' && window.AtCoderWorkspace && window.AtCoderWorkspace.Theme);
+
+  // Apply theme to options page immediately
+  const applyOptionsTheme = (themeMode) => {
+    currentThemeMode = Theme ? Theme.normalizeThemeMode(themeMode) : themeMode || 'light';
+    const isDark = Theme
+      ? Theme.resolveIsDark(currentThemeMode, Theme.getSystemPrefersDark(), false)
+      : currentThemeMode === 'dark' ||
+        (currentThemeMode === 'auto' &&
+          typeof window.matchMedia === 'function' &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+    document.documentElement.classList.toggle('dark-mode', isDark);
+    document.body.classList.toggle('dark-mode', isDark);
+  };
+
+  if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+    const mql = window.matchMedia('(prefers-color-scheme: dark)');
+    const handleMediaChange = () => {
+      if (currentThemeMode === 'auto') {
+        applyOptionsTheme('auto');
+      }
+    };
+    if (typeof mql.addEventListener === 'function') {
+      mql.addEventListener('change', handleMediaChange);
+    } else if (typeof mql.addListener === 'function') {
+      mql.addListener(handleMediaChange);
+    }
+  }
 
   // Initialize i18n
   const i18nProvider = new i18n.I18nProvider();
@@ -88,18 +123,44 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Load Settings from chrome.storage
   const loadSettings = () => {
     if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
-      chrome.storage.local.get(['settings:split_ratio', 'settings:panel_open'], (res) => {
-        // Load split ratio (default 0.5)
-        const ratio =
-          res && res['settings:split_ratio'] !== undefined ? res['settings:split_ratio'] : 0.5;
-        splitRatioInput.value = ratio;
-        updateRatioText(ratio);
+      chrome.storage.local.get(
+        [
+          'settings:split_ratio',
+          'settings:panel_open',
+          'settings:theme',
+          'settings:dark_atcoder_pages',
+        ],
+        (res) => {
+          // Load theme mode (default 'light')
+          const savedTheme =
+            res && res['settings:theme'] !== undefined ? res['settings:theme'] : 'light';
+          const normalizedTheme = Theme ? Theme.normalizeThemeMode(savedTheme) : savedTheme;
+          if (themeModeSelect) {
+            themeModeSelect.value = normalizedTheme;
+          }
+          applyOptionsTheme(normalizedTheme);
 
-        // Load default panel state (default true)
-        const panelOpen =
-          res && res['settings:panel_open'] !== undefined ? res['settings:panel_open'] : true;
-        panelOpenInput.checked = panelOpen;
-      });
+          // Load dark_atcoder_pages toggle (default true)
+          const darkPages =
+            res && res['settings:dark_atcoder_pages'] !== undefined
+              ? res['settings:dark_atcoder_pages'] !== false
+              : true;
+          if (darkAtCoderPagesInput) {
+            darkAtCoderPagesInput.checked = darkPages;
+          }
+
+          // Load split ratio (default 0.5)
+          const ratio =
+            res && res['settings:split_ratio'] !== undefined ? res['settings:split_ratio'] : 0.5;
+          splitRatioInput.value = ratio;
+          updateRatioText(ratio);
+
+          // Load default panel state (default true)
+          const panelOpen =
+            res && res['settings:panel_open'] !== undefined ? res['settings:panel_open'] : true;
+          panelOpenInput.checked = panelOpen;
+        }
+      );
 
       // Load AC statistics
       chrome.storage.local.get(['stats:ac_problems'], (res) => {
@@ -254,6 +315,26 @@ document.addEventListener('DOMContentLoaded', async () => {
       renderCustomSnippets();
       calculateCacheStats();
       loadProblemStatuses();
+    });
+  }
+
+  // Theme Mode selector
+  if (themeModeSelect) {
+    themeModeSelect.addEventListener('change', (e) => {
+      const mode = Theme ? Theme.normalizeThemeMode(e.target.value) : e.target.value;
+      applyOptionsTheme(mode);
+      saveSetting('settings:theme', mode, i18nProvider.t('settings_toast_themeSaved'));
+    });
+  }
+
+  // Dark Mode for AtCoder Pages toggle
+  if (darkAtCoderPagesInput) {
+    darkAtCoderPagesInput.addEventListener('change', (e) => {
+      saveSetting(
+        'settings:dark_atcoder_pages',
+        e.target.checked,
+        i18nProvider.t('settings_toast_darkPagesSaved')
+      );
     });
   }
 
