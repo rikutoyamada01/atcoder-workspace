@@ -20,6 +20,11 @@ body.atcoder-workspace-active {
   position: static !important;
 }
 
+/* Keep AtCoder's native server timer visible above split workspace (preserving native click-to-fade) */
+.atcoder-workspace-active #fixed-server-timer {
+  z-index: 10001 !important;
+}
+
 /* Base Wrapper - Default block behavior when collapsed */
 #atcoder-workspace-wrapper {
   width: 100%;
@@ -149,4 +154,195 @@ body:not(.atcoder-workspace-active) #atcoder-workspace-wrapper > #main-container
   .atcoder-workspace-active #atcoder-workspace-wrapper > #main-container {
     padding: 10px 15px !important;
   }
+}
+
+/* AC Status Selector (Light & Dark) */
+.aw-status-group {
+  margin-left: 12px;
+  vertical-align: middle;
+}
+
+.aw-status-btn {
+  height: 28px;
+  font-size: 12px;
+  border-radius: 4px;
+  padding: 4px 10px;
+  border: 1px solid #cccccc;
+  background-color: #f5f5f5;
+  color: #616161;
+  outline: none;
+}
+
+.aw-status-btn.aw-status-self {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+  border-color: #a5d6a7;
+}
+
+.aw-status-btn.aw-status-editorial {
+  background-color: #fff8e1;
+  color: #b78103;
+  border-color: #ffe082;
+}
+
+.aw-status-btn.aw-status-unsolved {
+  background-color: #f5f5f5;
+  color: #616161;
+  border-color: #e0e0e0;
+}
+
+.aw-status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+  background-color: #777777;
+}
+
+.aw-status-self .aw-status-dot,
+.aw-status-dot-self {
+  background-color: #2e7d32;
+}
+
+.aw-status-editorial .aw-status-dot,
+.aw-status-dot-editorial {
+  background-color: #f59e0b;
+}
+
+.aw-status-unsolved .aw-status-dot,
+.aw-status-dot-unsolved {
+  background-color: #777777;
+}
+
+.aw-status-menu {
+  font-size: 12px;
+  min-width: 100px;
+  padding: 5px 0;
+  margin: 2px 0 0;
+  list-style: none;
+  background-color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+  position: absolute;
+  display: none;
+  z-index: 1000;
+}
+
+.aw-status-menu-item {
+  display: block;
+  padding: 3px 20px;
+  clear: both;
+  font-weight: normal;
+  line-height: 1.42857143;
+  color: #333333;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.aw-status-menu-item:hover {
+  background-color: #f5f5f5;
+  text-decoration: none;
+}
+
+/* Dark Mode Overrides for Workspace Split Layout */
+html.atcoder-workspace-dark.atcoder-workspace-active #atcoder-workspace-wrapper,
+html.atcoder-workspace-dark .atcoder-workspace-active #atcoder-workspace-wrapper {
+  background-color: #1e1e1e;
+}
+
+html.atcoder-workspace-dark
+  body:not(.atcoder-workspace-active)
+  #atcoder-workspace-wrapper
+  > #main-container {
+  background: #1e1e1e !important;
+  box-shadow: 0px 0px 12px 4px rgba(0, 0, 0, 0.6) !important;
+}
+
+html.atcoder-workspace-dark #atcoder-workspace-splitter {
+  background-color: #333333;
+}
+
+html.atcoder-workspace-dark #atcoder-workspace-splitter:hover {
+  background-color: #4d4d4d;
+}
+
+html.atcoder-workspace-dark #atcoder-workspace-splitter:active {
+  background-color: #0e639c;
+}
+
+html.atcoder-workspace-dark #atcoder-workspace-panel {
+  border-left-color: #3c3c3c;
+  background-color: #1e1e1e;
+}
+
+html.atcoder-workspace-dark #atcoder-workspace-iframe {
+  background-color: #1e1e1e;
+}
+
+html.atcoder-workspace-dark #atcoder-workspace-toggle-btn {
+  background-color: #252526;
+  border-color: #3c3c3c;
+  color: #cccccc;
+  box-shadow: -2px 0 6px rgba(0, 0, 0, 0.4);
+}
+
+html.atcoder-workspace-dark #atcoder-workspace-toggle-btn:hover {
+  background-color: #333337;
+  color: #58a6ff;
+  box-shadow: -3px 0 10px rgba(0, 0, 0, 0.55);
+}
+
+html.atcoder-workspace-dark #atcoder-workspace-toggle-btn:active {
+  background-color: #3a3d41;
+}
+
+html.atcoder-workspace-dark .aw-status-btn.aw-status-self {
+  background-color: rgba(63, 185, 80, 0.16) !important;
+  color: #7ee787 !important;
+  border-color: rgba(63, 185, 80, 0.45) !important;
+}
+
+html.atcoder-workspace-dark .aw-status-btn.aw-status-editorial {
+  background-color: rgba(210, 153, 34, 0.18) !important;
+  color: #e3b341 !important;
+  border-color: rgba(210, 153, 34, 0.45) !important;
+}
+
+html.atcoder-workspace-dark .aw-status-btn.aw-status-unsolved {
+  background-color: #2d2d30 !important;
+  color: #cccccc !important;
+  border-color: #3c3c3c !important;
+}
+
+html.atcoder-workspace-dark .aw-status-self .aw-status-dot,
+html.atcoder-workspace-dark .aw-status-dot-self {
+  background-color: #3fb950;
+}
+
+html.atcoder-workspace-dark .aw-status-editorial .aw-status-dot,
+html.atcoder-workspace-dark .aw-status-dot-editorial {
+  background-color: #d29922;
+}
+
+html.atcoder-workspace-dark .aw-status-unsolved .aw-status-dot,
+html.atcoder-workspace-dark .aw-status-dot-unsolved {
+  background-color: #9d9d9d;
+}
+
+html.atcoder-workspace-dark .aw-status-menu {
+  background-color: #252526 !important;
+  border-color: #3c3c3c !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5) !important;
+}
+
+html.atcoder-workspace-dark .aw-status-menu-item {
+  color: #d4d4d4 !important;
+}
+
+html.atcoder-workspace-dark .aw-status-menu-item:hover {
+  background-color: #333337 !important;
+  color: #ffffff !important;
 }

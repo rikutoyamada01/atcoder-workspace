@@ -35,6 +35,27 @@
   "settings_general_lang_en": {
     "message": "English"
   },
+  "settings_general_theme_label": {
+    "message": "Color Theme"
+  },
+  "settings_general_theme_desc": {
+    "message": "Switch the color scheme for AtCoder pages, the editor, and the settings page (applied immediately)."
+  },
+  "settings_general_theme_light": {
+    "message": "Light"
+  },
+  "settings_general_theme_dark": {
+    "message": "Dark"
+  },
+  "settings_general_theme_auto": {
+    "message": "Auto (Match System)"
+  },
+  "settings_general_darkPages_label": {
+    "message": "Dark Mode for AtCoder Pages"
+  },
+  "settings_general_darkPages_desc": {
+    "message": "When Dark Mode is active, also darken AtCoder problem statements and site pages. Turn off to darken only the editor and settings page."
+  },
   "settings_general_ratio_label": {
     "message": "Default Split Ratio"
   },
@@ -271,6 +292,12 @@
   },
   "settings_toast_panelState": {
     "message": "Updated initial side panel state"
+  },
+  "settings_toast_themeSaved": {
+    "message": "Color theme updated"
+  },
+  "settings_toast_darkPagesSaved": {
+    "message": "Updated AtCoder page dark mode setting"
   },
   "editor_login_warning_title": {
     "message": "AtCoder Login Required"

@@ -67,32 +67,16 @@
 
       // Create a wrapper div (btn-group)
       const wrapper = document.createElement('div');
-      wrapper.className = 'btn-group';
-      wrapper.style.marginLeft = '12px';
-      wrapper.style.verticalAlign = 'middle';
+      wrapper.className = 'btn-group aw-status-group';
 
       // Create the trigger button
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'btn btn-default btn-xs dropdown-toggle';
-      button.style.height = '28px';
-      button.style.fontSize = '12px';
-      button.style.borderRadius = '4px';
-      button.style.padding = '4px 10px';
-      button.style.border = '1px solid #ccc';
-      button.style.backgroundColor = '#fff';
-      button.style.color = '#333';
-      button.style.outline = 'none';
+      button.className = 'btn btn-default btn-xs dropdown-toggle aw-status-btn aw-status-unsolved';
 
       // Create the left color dot (status icon)
       const dot = document.createElement('span');
-      dot.className = 'ac-status-dot';
-      dot.style.display = 'inline-block';
-      dot.style.width = '8px';
-      dot.style.height = '8px';
-      dot.style.borderRadius = '50%';
-      dot.style.marginRight = '6px';
-      dot.style.verticalAlign = 'middle';
+      dot.className = 'ac-status-dot aw-status-dot';
       button.appendChild(dot);
 
       // Create the label text span
@@ -110,19 +94,7 @@
 
       // Create manually toggled dropdown menu
       const menu = document.createElement('ul');
-      menu.className = 'dropdown-menu';
-      menu.style.fontSize = '12px';
-      menu.style.minWidth = '100px';
-      menu.style.padding = '5px 0';
-      menu.style.margin = '2px 0 0';
-      menu.style.listStyle = 'none';
-      menu.style.backgroundColor = '#fff';
-      menu.style.border = '1px solid rgba(0,0,0,.15)';
-      menu.style.borderRadius = '4px';
-      menu.style.boxShadow = '0 6px 12px rgba(0,0,0,.175)';
-      menu.style.position = 'absolute';
-      menu.style.display = 'none';
-      menu.style.zIndex = '1000';
+      menu.className = 'dropdown-menu aw-status-menu';
 
       // Create a hidden input to keep API compatibility with content.js
       const hiddenInput = document.createElement('input');
@@ -156,30 +128,19 @@
         const li = document.createElement('li');
         const a = document.createElement('a');
         a.href = '#';
-        a.style.display = 'block';
-        a.style.padding = '3px 20px';
-        a.style.clear = 'both';
-        a.style.fontWeight = 'normal';
-        a.style.lineHeight = '1.42857143';
-        a.style.color = '#333';
-        a.style.whiteSpace = 'nowrap';
-        a.style.textDecoration = 'none';
+        a.className = 'aw-status-menu-item';
 
         // Colored dot indicator inside menu item
         const itemDot = document.createElement('span');
-        itemDot.style.display = 'inline-block';
-        itemDot.style.width = '8px';
-        itemDot.style.height = '8px';
-        itemDot.style.borderRadius = '50%';
+        itemDot.className = 'aw-status-dot';
         itemDot.style.marginRight = '8px';
-        itemDot.style.verticalAlign = 'middle';
 
         if (opt.value === 'self_ac') {
-          itemDot.style.backgroundColor = '#2e7d32';
+          itemDot.classList.add('aw-status-dot-self');
         } else if (opt.value === 'editorial_ac') {
-          itemDot.style.backgroundColor = '#f59e0b';
+          itemDot.classList.add('aw-status-dot-editorial');
         } else {
-          itemDot.style.backgroundColor = '#777777';
+          itemDot.classList.add('aw-status-dot-unsolved');
         }
 
         const itemText = document.createElement('span');
@@ -188,14 +149,6 @@
 
         a.appendChild(itemDot);
         a.appendChild(itemText);
-
-        // Hover style
-        a.onmouseover = () => {
-          a.style.backgroundColor = '#f5f5f5';
-        };
-        a.onmouseout = () => {
-          a.style.backgroundColor = 'transparent';
-        };
 
         a.onclick = (e) => {
           e.preventDefault();
@@ -229,21 +182,13 @@
         const matched = options.find((o) => o.value === val) || options[0];
         textSpan.textContent = matched.text;
 
+        button.classList.remove('aw-status-self', 'aw-status-editorial', 'aw-status-unsolved');
         if (val === 'self_ac') {
-          dot.style.backgroundColor = '#2e7d32';
-          button.style.backgroundColor = '#e8f5e9';
-          button.style.color = '#2e7d32';
-          button.style.borderColor = '#a5d6a7';
+          button.classList.add('aw-status-self');
         } else if (val === 'editorial_ac') {
-          dot.style.backgroundColor = '#f59e0b';
-          button.style.backgroundColor = '#fff8e1';
-          button.style.color = '#b78103';
-          button.style.borderColor = '#ffe082';
+          button.classList.add('aw-status-editorial');
         } else {
-          dot.style.backgroundColor = '#777777';
-          button.style.backgroundColor = '#f5f5f5';
-          button.style.color = '#616161';
-          button.style.borderColor = '#e0e0e0';
+          button.classList.add('aw-status-unsolved');
         }
       };
 

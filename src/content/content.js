@@ -118,6 +118,78 @@
       });
     });
 
+    function detectExternalDarkMode() {
+      const bodyBg = window.getComputedStyle(document.body).backgroundColor;
+      const rgba = bodyBg.match(/[\d.]+/g);
+      if (rgba && rgba.length >= 3 && (rgba.length < 4 || parseFloat(rgba[3]) > 0)) {
+        const brightness =
+          (parseInt(rgba[0], 10) * 299 +
+            parseInt(rgba[1], 10) * 587 +
+            parseInt(rgba[2], 10) * 114) /
+          1000;
+        return brightness < 125;
+      }
+      return false;
+    }
+
+    function resolveEditorIsDark(themeMode) {
+      const Theme =
+        window.AtCoderWorkspaceTheme || (window.AtCoderWorkspace && window.AtCoderWorkspace.Theme);
+      if (Theme && typeof Theme.resolveIsDark === 'function') {
+        return Theme.resolveIsDark(
+          themeMode,
+          Theme.getSystemPrefersDark(),
+          detectExternalDarkMode()
+        );
+      }
+      if (themeMode === 'dark') return true;
+      if (themeMode === 'light') return false;
+      if (themeMode === 'auto') {
+        return (
+          typeof window.matchMedia === 'function' &&
+          window.matchMedia('(prefers-color-scheme: dark)').matches
+        );
+      }
+      return detectExternalDarkMode();
+    }
+
+    let currentThemeMode;
+
+    if (
+      typeof chrome !== 'undefined' &&
+      chrome.storage &&
+      chrome.storage.onChanged &&
+      typeof chrome.storage.onChanged.addListener === 'function'
+    ) {
+      chrome.storage.onChanged.addListener((changes, areaName) => {
+        if (areaName && areaName !== 'local') return;
+        if (Object.prototype.hasOwnProperty.call(changes, 'settings:theme')) {
+          currentThemeMode = changes['settings:theme'].newValue;
+          notifyEditor({
+            type: 'theme-change',
+            isDark: resolveEditorIsDark(currentThemeMode),
+          });
+        }
+      });
+    }
+
+    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+      const mql = window.matchMedia('(prefers-color-scheme: dark)');
+      const handleMediaChange = () => {
+        if (currentThemeMode === 'auto') {
+          notifyEditor({
+            type: 'theme-change',
+            isDark: resolveEditorIsDark(currentThemeMode),
+          });
+        }
+      };
+      if (typeof mql.addEventListener === 'function') {
+        mql.addEventListener('change', handleMediaChange);
+      } else if (typeof mql.addListener === 'function') {
+        mql.addListener(handleMediaChange);
+      }
+    }
+
     function handleEditorMessage(e) {
       if (!e.data || typeof e.data !== 'object') return;
 
@@ -136,90 +208,94 @@
           }
           if (!scraper) return;
           scraper.loadNavigationUrls(contestId, (prevUrl, nextUrl) => {
-            // Detect page dark mode based on opaque background brightness
-            const bodyBg = window.getComputedStyle(document.body).backgroundColor;
-            const rgba = bodyBg.match(/[\d.]+/g);
-            let isDark = false;
-            if (rgba && rgba.length >= 3 && (rgba.length < 4 || parseFloat(rgba[3]) > 0)) {
-              const brightness =
-                (parseInt(rgba[0], 10) * 299 +
-                  parseInt(rgba[1], 10) * 587 +
-                  parseInt(rgba[2], 10) * 114) /
-                1000;
-              isDark = brightness < 125;
-            }
+            const proceedWithTheme = (themeMode) => {
+              currentThemeMode = themeMode;
+              const isDark = resolveEditorIsDark(themeMode);
 
-            // AtCoder language selection element helper logic (with retries)
-            const sendConfigWithRetry = (retriesLeft) => {
-              const currentLangSelect = getLangSelect();
-              const selectedLanguageId = currentLangSelect ? currentLangSelect.value : null;
+              // AtCoder language selection element helper logic (with retries)
+              const sendConfigWithRetry = (retriesLeft) => {
+                const currentLangSelect = getLangSelect();
+                const selectedLanguageId = currentLangSelect ? currentLangSelect.value : null;
 
-              const options = [];
-              if (currentLangSelect) {
-                currentLangSelect.querySelectorAll('option').forEach((opt) => {
-                  options.push({
-                    value: opt.value,
-                    text: opt.textContent,
+                const options = [];
+                if (currentLangSelect) {
+                  currentLangSelect.querySelectorAll('option').forEach((opt) => {
+                    options.push({
+                      value: opt.value,
+                      text: opt.textContent,
+                    });
                   });
-                });
-              }
+                }
 
-              if (
-                (!currentLangSelect || !selectedLanguageId || options.length === 0) &&
-                retriesLeft > 0
-              ) {
-                console.log(
-                  '[AtCoder Workspace] Language selection or options empty, retrying in 100ms...'
-                );
-                setTimeout(() => sendConfigWithRetry(retriesLeft - 1), 100);
-                return;
-              }
+                if (
+                  (!currentLangSelect || !selectedLanguageId || options.length === 0) &&
+                  retriesLeft > 0
+                ) {
+                  console.log(
+                    '[AtCoder Workspace] Language selection or options empty, retrying in 100ms...'
+                  );
+                  setTimeout(() => sendConfigWithRetry(retriesLeft - 1), 100);
+                  return;
+                }
 
-              const sendConfig = (finalLangId) => {
-                notifyEditor({
-                  type: 'init-config',
-                  contestId,
-                  problemId,
-                  selectedLanguageId: finalLangId,
-                  languages: options,
-                  prevUrl,
-                  nextUrl,
-                  isDark,
-                });
+                const sendConfig = (finalLangId) => {
+                  notifyEditor({
+                    type: 'init-config',
+                    contestId,
+                    problemId,
+                    selectedLanguageId: finalLangId,
+                    languages: options,
+                    prevUrl,
+                    nextUrl,
+                    isDark,
+                  });
+                };
+
+                if (
+                  !selectedLanguageId &&
+                  typeof chrome !== 'undefined' &&
+                  chrome.storage &&
+                  chrome.storage.local
+                ) {
+                  chrome.storage.local.get(['settings:last_selected_language'], (res) => {
+                    const lastLang = res['settings:last_selected_language'];
+                    const existsInOptions = options.some((opt) => opt.value === lastLang);
+                    const finalLangId =
+                      lastLang && existsInOptions
+                        ? lastLang
+                        : options.length > 0
+                          ? options[0].value
+                          : null;
+
+                    // Update the native select element as well
+                    if (
+                      finalLangId &&
+                      currentLangSelect &&
+                      currentLangSelect.value !== finalLangId
+                    ) {
+                      currentLangSelect.value = finalLangId;
+                      currentLangSelect.dispatchEvent(new Event('change'));
+                    }
+
+                    sendConfig(finalLangId);
+                  });
+                } else {
+                  const finalLangId =
+                    selectedLanguageId || (options.length > 0 ? options[0].value : null);
+                  sendConfig(finalLangId);
+                }
               };
 
-              if (
-                !selectedLanguageId &&
-                typeof chrome !== 'undefined' &&
-                chrome.storage &&
-                chrome.storage.local
-              ) {
-                chrome.storage.local.get(['settings:last_selected_language'], (res) => {
-                  const lastLang = res['settings:last_selected_language'];
-                  const existsInOptions = options.some((opt) => opt.value === lastLang);
-                  const finalLangId =
-                    lastLang && existsInOptions
-                      ? lastLang
-                      : options.length > 0
-                        ? options[0].value
-                        : null;
-
-                  // Update the native select element as well
-                  if (finalLangId && currentLangSelect && currentLangSelect.value !== finalLangId) {
-                    currentLangSelect.value = finalLangId;
-                    currentLangSelect.dispatchEvent(new Event('change'));
-                  }
-
-                  sendConfig(finalLangId);
-                });
-              } else {
-                const finalLangId =
-                  selectedLanguageId || (options.length > 0 ? options[0].value : null);
-                sendConfig(finalLangId);
-              }
+              sendConfigWithRetry(10);
             };
 
-            sendConfigWithRetry(10);
+            if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.local) {
+              chrome.storage.local.get(['settings:theme'], (res) => {
+                proceedWithTheme(res ? res['settings:theme'] : undefined);
+              });
+            } else {
+              proceedWithTheme(undefined);
+            }
           });
           break;
 

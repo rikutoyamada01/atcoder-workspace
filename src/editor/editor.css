@@ -1458,3 +1458,219 @@ body.vs-dark-theme .context-invalidated-banner {
   border-bottom-color: #383838;
   color: #aaaaaa;
 }
+
+/* Complete VS Code Dark+ styles for Toolbar, Controls, Console, and Status Badges */
+body.vs-dark-theme {
+  color-scheme: dark;
+}
+
+body.vs-dark-theme #toolbar {
+  background-color: #252526;
+  border-bottom-color: #3c3c3c;
+}
+
+body.vs-dark-theme .btn-default {
+  color: #d4d4d4;
+  background-color: #2d2d30;
+  border-color: #3c3c3c;
+}
+
+body.vs-dark-theme .btn-default:hover {
+  color: #ffffff;
+  background-color: #3a3d41;
+  border-color: #555555;
+}
+
+body.vs-dark-theme .btn-default:active,
+body.vs-dark-theme .btn-default.active {
+  color: #ffffff;
+  background-color: #45484d;
+  border-color: #666666;
+}
+
+body.vs-dark-theme .btn:disabled {
+  background-color: #252526;
+  border-color: #3c3c3c;
+  color: #777777;
+}
+
+body.vs-dark-theme .btn-icon {
+  background-color: #2d2d30;
+  border-color: #3c3c3c;
+  color: #d4d4d4;
+}
+
+body.vs-dark-theme .btn-icon:hover {
+  background-color: #3a3d41;
+  border-color: #555555;
+}
+
+body.vs-dark-theme .btn-success {
+  background-color: #238636;
+  border-color: #2ea043;
+  color: #ffffff;
+}
+
+body.vs-dark-theme .btn-success:hover {
+  background-color: #2ea043;
+  border-color: #3fb950;
+}
+
+body.vs-dark-theme .btn-primary {
+  background-color: #1f6feb;
+  border-color: #388bfd;
+  color: #ffffff;
+}
+
+body.vs-dark-theme .btn-primary:hover {
+  background-color: #388bfd;
+  border-color: #58a6ff;
+}
+
+body.vs-dark-theme .form-control {
+  color: #d4d4d4;
+  background-color: #2d2d30;
+  border-color: #3c3c3c;
+  box-shadow: none;
+}
+
+body.vs-dark-theme .form-control:focus {
+  border-color: #58a6ff;
+  box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.25);
+}
+
+body.vs-dark-theme #save-status {
+  color: #9d9d9d;
+}
+
+body.vs-dark-theme .summary-running {
+  color: #58a6ff;
+}
+
+body.vs-dark-theme .summary-ac {
+  color: #3fb950;
+}
+
+body.vs-dark-theme .summary-wa {
+  color: #f85149;
+}
+
+body.vs-dark-theme #console-slider-btn {
+  background-color: #252526;
+  border-color: #3c3c3c;
+  color: #9d9d9d;
+  box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.35);
+}
+
+body.vs-dark-theme #console-slider-btn:hover {
+  background-color: #333337;
+  color: #58a6ff;
+}
+
+body.vs-dark-theme #console-slider-btn:active {
+  background-color: #3a3d41;
+}
+
+body.vs-dark-theme #console-panel {
+  border-top-color: #3c3c3c;
+  background-color: #1e1e1e;
+}
+
+body.vs-dark-theme .console-header {
+  background-color: #252526;
+  border-bottom-color: #3c3c3c;
+  color: #d4d4d4;
+}
+
+body.vs-dark-theme .console-header::before {
+  background-color: #555555;
+}
+
+body.vs-dark-theme .console-header:hover,
+body.vs-dark-theme .console-header.resizing {
+  background-color: #2d2d30;
+}
+
+body.vs-dark-theme .console-header:hover::before,
+body.vs-dark-theme .console-header.resizing::before {
+  background-color: #58a6ff;
+}
+
+body.vs-dark-theme .console-info-icon {
+  border-color: #777777;
+  color: #9d9d9d;
+}
+
+body.vs-dark-theme .console-info-icon:hover {
+  color: #ffffff;
+  border-color: #d4d4d4;
+}
+
+body.vs-dark-theme .console-body {
+  background-color: #1e1e1e;
+  color: #d4d4d4;
+}
+
+body.vs-dark-theme .case-row {
+  border-bottom-color: #2f2f2f;
+}
+
+body.vs-dark-theme .case-row-header:hover {
+  background-color: #2a2d2e;
+}
+
+body.vs-dark-theme .case-icon {
+  color: #9d9d9d;
+}
+
+body.vs-dark-theme .case-label {
+  color: #d4d4d4;
+}
+
+body.vs-dark-theme .case-row-body {
+  background-color: #252526;
+  border-color: #3c3c3c;
+}
+
+body.vs-dark-theme .case-meta {
+  color: #9d9d9d;
+}
+
+body.vs-dark-theme .case-io-label {
+  color: #9d9d9d;
+}
+
+body.vs-dark-theme .case-io-content {
+  background-color: #1e1e1e;
+  border-color: #3c3c3c;
+  color: #d4d4d4;
+}
+
+body.vs-dark-theme .case-error-content {
+  background-color: rgba(248, 81, 73, 0.14);
+  border-color: rgba(248, 81, 73, 0.4);
+  color: #ffa198;
+}
+
+body.vs-dark-theme .status-ac {
+  background-color: #2ea043;
+}
+
+body.vs-dark-theme .status-wa,
+body.vs-dark-theme .status-ce {
+  background-color: #bb8009;
+}
+
+body.vs-dark-theme .status-re,
+body.vs-dark-theme .status-tle,
+body.vs-dark-theme .status-mle,
+body.vs-dark-theme .status-ole,
+body.vs-dark-theme .status-ie,
+body.vs-dark-theme .status-err {
+  background-color: #da3633;
+}
+
+body.vs-dark-theme .status-running,
+body.vs-dark-theme .status-finished {
+  background-color: #1f6feb;
+}

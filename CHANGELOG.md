@@ -5,6 +5,13 @@ All notable changes to the AtCoder Workspace extension will be documented in thi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.9.0] - 2026-12-15
+
+### Added
+- **ダークモード機能（VS Code Dark+ ベース）**: AtCoder サイト全体（`https://atcoder.jp/*`）・Monaco エディタ（ツールバー・テスト結果コンソール含む）・設定画面を一貫した目に優しいダークパレットに対応（[#38](https://github.com/rikutoyamada01/atcoder-workspace/issues/38)）
+- **テーマ設定 & 即時反映**: 設定画面「一般設定」タブにカラーテーマ選択（`ライト` / `ダーク` / `自動 (OS設定に連動)`）と「AtCoder ページのダークモード」個別ON/OFFトグルを追加し、リロードなしで即時反映
+- **白画面フラッシュ（FOUC）防止 & 視認性配慮**: `document_start` でのテーマ適用、問題文の透過図表保護、提出ソースコード（`prettyprint`）・順位表・レーティング色の暗背景向け最適化を実装
+
 ## [1.8.2] - 2026-11-01
 
 ### Added

@@ -1,0 +1,777 @@
+/* AtCoder Workspace - Site-Wide Dark Mode (VS Code Dark+ Palette)
+ * Strictly scoped under html.atcoder-workspace-dark so light mode is untouched.
+ */
+
+html.atcoder-workspace-dark {
+  --aw-bg-base: #1e1e1e;
+  --aw-bg-surface: #252526;
+  --aw-bg-elevated: #2d2d30;
+  --aw-bg-hover: #333337;
+  --aw-bg-active: #3a3d41;
+  --aw-border: #3c3c3c;
+  --aw-border-subtle: #2f2f2f;
+  --aw-text: #d4d4d4;
+  --aw-text-strong: #e8e8e8;
+  --aw-text-muted: #9d9d9d;
+  --aw-link: #4c8ed9;
+  --aw-link-hover: #6aa8ee;
+  --aw-accent: #0e639c;
+  --aw-accent-hover: #1177bb;
+  --aw-ac: #3fb950;
+  --aw-ac-bg: rgba(63, 185, 80, 0.16);
+  --aw-wa: #d29922;
+  --aw-wa-bg: rgba(210, 153, 34, 0.16);
+  --aw-err: #f85149;
+  --aw-err-bg: rgba(248, 81, 73, 0.16);
+  --aw-info: #58a6ff;
+  --aw-info-bg: rgba(88, 166, 255, 0.14);
+
+  color-scheme: dark;
+  background-color: var(--aw-bg-base) !important;
+  color: var(--aw-text) !important;
+}
+
+/* Base layout containers */
+html.atcoder-workspace-dark body,
+html.atcoder-workspace-dark #main-div {
+  background-color: #181818 !important;
+  background-image: none !important;
+  color: var(--aw-text) !important;
+}
+
+html.atcoder-workspace-dark #main-container,
+html.atcoder-workspace-dark .container.main-container {
+  background-color: var(--aw-bg-base) !important;
+  color: var(--aw-text) !important;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.55) !important;
+}
+
+html.atcoder-workspace-dark footer,
+html.atcoder-workspace-dark .footer {
+  background-color: transparent !important;
+  border-top-color: var(--aw-border) !important;
+  color: var(--aw-text-muted) !important;
+}
+
+/* Typography & links */
+html.atcoder-workspace-dark h1,
+html.atcoder-workspace-dark h2,
+html.atcoder-workspace-dark h3,
+html.atcoder-workspace-dark h4,
+html.atcoder-workspace-dark h5,
+html.atcoder-workspace-dark h6,
+html.atcoder-workspace-dark .h1,
+html.atcoder-workspace-dark .h2,
+html.atcoder-workspace-dark .h3,
+html.atcoder-workspace-dark .h4 {
+  color: var(--aw-text-strong);
+}
+
+html.atcoder-workspace-dark a {
+  color: var(--aw-link);
+}
+
+html.atcoder-workspace-dark a:hover,
+html.atcoder-workspace-dark a:focus {
+  color: var(--aw-link-hover);
+}
+
+html.atcoder-workspace-dark hr {
+  border-top-color: var(--aw-border) !important;
+}
+
+html.atcoder-workspace-dark blockquote {
+  border-left-color: var(--aw-border) !important;
+  background-color: var(--aw-bg-surface);
+  color: var(--aw-text);
+}
+
+html.atcoder-workspace-dark .text-muted,
+html.atcoder-workspace-dark .small,
+html.atcoder-workspace-dark small {
+  color: var(--aw-text-muted) !important;
+}
+
+/* Contest top hero banner, info cards, server timer, and page-top button */
+html.atcoder-workspace-dark .insert-participant-box {
+  background-color: var(--aw-bg-surface) !important;
+  border: 1px solid var(--aw-border) !important;
+  color: var(--aw-text-strong) !important;
+}
+
+html.atcoder-workspace-dark .insert-participant-box h1,
+html.atcoder-workspace-dark .insert-participant-box h2,
+html.atcoder-workspace-dark .insert-participant-box p {
+  color: var(--aw-text-strong) !important;
+}
+
+html.atcoder-workspace-dark .info-container .info-card,
+html.atcoder-workspace-dark .info-card {
+  background-color: var(--aw-bg-surface) !important;
+  border-color: var(--aw-border) !important;
+  color: var(--aw-text) !important;
+}
+
+html.atcoder-workspace-dark .info-card .info-text,
+html.atcoder-workspace-dark .info-text {
+  color: var(--aw-text) !important;
+}
+
+html.atcoder-workspace-dark .info-card .info-link,
+html.atcoder-workspace-dark .info-link {
+  color: var(--aw-link) !important;
+  border-color: var(--aw-link) !important;
+  background-color: transparent !important;
+}
+
+html.atcoder-workspace-dark .info-card .info-link:hover,
+html.atcoder-workspace-dark .info-link:hover {
+  background-color: rgba(76, 142, 217, 0.16) !important;
+  color: var(--aw-link-hover) !important;
+}
+
+/* Replicate AtCoder's digital clock frame (160x80, rounded top bezel, recessed LCD) without overriding opacity */
+html.atcoder-workspace-dark #fixed-server-timer,
+html.atcoder-workspace-dark .contest-timer {
+  background-image: linear-gradient(180deg, #272729 0%, #1c1c1e 100%) !important;
+  background-color: #1f1f21 !important;
+  border: 6px solid #3d3d40 !important;
+  border-bottom: none !important;
+  border-radius: 12px 12px 0 0 !important;
+  box-sizing: border-box !important;
+  padding: 14px 0 !important;
+  color: #d4d4d4 !important;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.75),
+    0 -2px 10px rgba(0, 0, 0, 0.5) !important;
+}
+
+html.atcoder-workspace-dark #scroll-page-top {
+  background-color: var(--aw-bg-elevated) !important;
+  border: 1px solid var(--aw-border) !important;
+  color: var(--aw-text) !important;
+}
+
+/* Inline code & preformatted blocks (sample I/O, code) */
+html.atcoder-workspace-dark code {
+  background-color: var(--aw-bg-elevated) !important;
+  color: #e06c75 !important;
+  border: 1px solid var(--aw-border-subtle);
+}
+
+html.atcoder-workspace-dark pre {
+  background-color: var(--aw-bg-surface) !important;
+  color: var(--aw-text) !important;
+  border-color: var(--aw-border) !important;
+}
+
+html.atcoder-workspace-dark pre code {
+  background-color: transparent !important;
+  color: inherit !important;
+  border: none;
+}
+
+html.atcoder-workspace-dark kbd {
+  background-color: var(--aw-bg-elevated) !important;
+  color: var(--aw-text-strong) !important;
+  border: 1px solid var(--aw-border);
+}
+
+/* Navigation bar & contest tabs */
+html.atcoder-workspace-dark .navbar-inverse,
+html.atcoder-workspace-dark .navbar-default {
+  background-color: #161616 !important;
+  border-color: var(--aw-border) !important;
+}
+
+html.atcoder-workspace-dark .navbar-default .navbar-brand,
+html.atcoder-workspace-dark .navbar-default .navbar-nav > li > a,
+html.atcoder-workspace-dark .navbar-inverse .navbar-nav > li > a {
+  color: var(--aw-text) !important;
+}
+
+html.atcoder-workspace-dark .navbar-default .navbar-nav > li > a:hover,
+html.atcoder-workspace-dark .navbar-inverse .navbar-nav > li > a:hover {
+  color: #ffffff !important;
+  background-color: var(--aw-bg-hover) !important;
+}
+
+html.atcoder-workspace-dark .cnvtb-fixed,
+html.atcoder-workspace-dark #contest-nav-tabs {
+  background-color: var(--aw-bg-base) !important;
+  border-bottom-color: var(--aw-border) !important;
+}
+
+html.atcoder-workspace-dark .nav-tabs {
+  border-bottom-color: var(--aw-border) !important;
+}
+
+html.atcoder-workspace-dark .nav-tabs > li > a {
+  color: var(--aw-text-muted) !important;
+  border-color: transparent !important;
+}
+
+html.atcoder-workspace-dark .nav-tabs > li > a:hover {
+  background-color: var(--aw-bg-surface) !important;
+  border-color: var(--aw-border) var(--aw-border) transparent !important;
+  color: var(--aw-text-strong) !important;
+}
+
+html.atcoder-workspace-dark .nav-tabs > li.active > a,
+html.atcoder-workspace-dark .nav-tabs > li.active > a:hover,
+html.atcoder-workspace-dark .nav-tabs > li.active > a:focus {
+  background-color: var(--aw-bg-surface) !important;
+  border-color: var(--aw-border) var(--aw-border) transparent !important;
+  color: var(--aw-text-strong) !important;
+}
+
+html.atcoder-workspace-dark .nav-pills > li > a {
+  color: var(--aw-text) !important;
+}
+
+html.atcoder-workspace-dark .nav-pills > li > a:hover {
+  background-color: var(--aw-bg-hover) !important;
+}
+
+html.atcoder-workspace-dark .nav-pills > li.active > a {
+  background-color: var(--aw-accent) !important;
+  color: #ffffff !important;
+}
+
+/* Panels, Wells, List Groups, Breadcrumbs */
+html.atcoder-workspace-dark .panel,
+html.atcoder-workspace-dark .panel-default {
+  background-color: var(--aw-bg-surface) !important;
+  border-color: var(--aw-border) !important;
+  color: var(--aw-text) !important;
+}
+
+html.atcoder-workspace-dark .panel-default > .panel-heading,
+html.atcoder-workspace-dark .panel-footer {
+  background-color: var(--aw-bg-elevated) !important;
+  border-color: var(--aw-border) !important;
+  color: var(--aw-text-strong) !important;
+}
+
+html.atcoder-workspace-dark .panel-primary {
+  border-color: #2b5278 !important;
+}
+
+html.atcoder-workspace-dark .panel-primary > .panel-heading {
+  background-color: #1b3a57 !important;
+  border-color: #2b5278 !important;
+  color: var(--aw-text-strong) !important;
+}
+
+html.atcoder-workspace-dark .well,
+html.atcoder-workspace-dark .jumbotron,
+html.atcoder-workspace-dark .breadcrumb {
+  background-color: var(--aw-bg-surface) !important;
+  border-color: var(--aw-border) !important;
+  color: var(--aw-text) !important;
+}
+
+html.atcoder-workspace-dark .list-group-item {
+  background-color: var(--aw-bg-surface) !important;
+  border-color: var(--aw-border) !important;
+  color: var(--aw-text) !important;
+}
+
+html.atcoder-workspace-dark a.list-group-item:hover,
+html.atcoder-workspace-dark button.list-group-item:hover {
+  background-color: var(--aw-bg-hover) !important;
+  color: var(--aw-text-strong) !important;
+}
+
+/* Tables */
+html.atcoder-workspace-dark .table,
+html.atcoder-workspace-dark .table-bordered {
+  background-color: var(--aw-bg-base) !important;
+  color: var(--aw-text) !important;
+  border-color: var(--aw-border) !important;
+}
+
+html.atcoder-workspace-dark .table > thead > tr > th,
+html.atcoder-workspace-dark .table > tbody > tr > th,
+html.atcoder-workspace-dark .table > tfoot > tr > th,
+html.atcoder-workspace-dark .table > thead > tr > td,
+html.atcoder-workspace-dark .table > tbody > tr > td,
+html.atcoder-workspace-dark .table > tfoot > tr > td {
+  border-color: var(--aw-border) !important;
+}
+
+html.atcoder-workspace-dark .table > thead > tr > th {
+  background-color: var(--aw-bg-surface) !important;
+  color: var(--aw-text-strong) !important;
+}
+
+html.atcoder-workspace-dark .table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: var(--aw-bg-surface) !important;
+}
+
+html.atcoder-workspace-dark .table-striped > tbody > tr:nth-of-type(even) {
+  background-color: var(--aw-bg-base) !important;
+}
+
+html.atcoder-workspace-dark .table-hover > tbody > tr:hover {
+  background-color: var(--aw-bg-hover) !important;
+}
+
+html.atcoder-workspace-dark .table > tbody > tr.success > td,
+html.atcoder-workspace-dark .table > tbody > tr > td.success {
+  background-color: var(--aw-ac-bg) !important;
+}
+
+html.atcoder-workspace-dark .table > tbody > tr.info > td,
+html.atcoder-workspace-dark .table > tbody > tr > td.info {
+  background-color: var(--aw-info-bg) !important;
+}
+
+html.atcoder-workspace-dark .table > tbody > tr.warning > td,
+html.atcoder-workspace-dark .table > tbody > tr > td.warning {
+  background-color: var(--aw-wa-bg) !important;
+}
+
+html.atcoder-workspace-dark .table > tbody > tr.danger > td,
+html.atcoder-workspace-dark .table > tbody > tr > td.danger {
+  background-color: var(--aw-err-bg) !important;
+}
+
+/* Forms & Inputs */
+html.atcoder-workspace-dark .form-control,
+html.atcoder-workspace-dark input[type='text'],
+html.atcoder-workspace-dark input[type='password'],
+html.atcoder-workspace-dark input[type='email'],
+html.atcoder-workspace-dark input[type='number'],
+html.atcoder-workspace-dark input[type='search'],
+html.atcoder-workspace-dark select,
+html.atcoder-workspace-dark textarea {
+  background-color: var(--aw-bg-elevated) !important;
+  color: var(--aw-text-strong) !important;
+  border-color: var(--aw-border) !important;
+}
+
+html.atcoder-workspace-dark .form-control:focus,
+html.atcoder-workspace-dark input:focus,
+html.atcoder-workspace-dark select:focus,
+html.atcoder-workspace-dark textarea:focus {
+  border-color: var(--aw-link) !important;
+  box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.25) !important;
+}
+
+html.atcoder-workspace-dark .input-group-addon {
+  background-color: var(--aw-bg-surface) !important;
+  border-color: var(--aw-border) !important;
+  color: var(--aw-text-muted) !important;
+}
+
+/* Select2 (used on AtCoder submit/custom-test language dropdowns - supports default & bootstrap themes) */
+html.atcoder-workspace-dark .select2-container .select2-selection--single,
+html.atcoder-workspace-dark .select2-container .select2-selection--multiple,
+html.atcoder-workspace-dark .select2-dropdown {
+  background-color: var(--aw-bg-elevated) !important;
+  border-color: var(--aw-border) !important;
+  color: var(--aw-text) !important;
+}
+
+html.atcoder-workspace-dark
+  .select2-container
+  .select2-selection--single
+  .select2-selection__rendered {
+  color: var(--aw-text-strong) !important;
+}
+
+html.atcoder-workspace-dark
+  .select2-container
+  .select2-selection--single
+  .select2-selection__arrow
+  b {
+  border-top-color: var(--aw-text-muted) !important;
+}
+
+html.atcoder-workspace-dark .select2-search--dropdown .select2-search__field {
+  background-color: var(--aw-bg-surface) !important;
+  border-color: var(--aw-border) !important;
+  color: var(--aw-text-strong) !important;
+}
+
+html.atcoder-workspace-dark .select2-results__option {
+  background-color: var(--aw-bg-elevated);
+  color: var(--aw-text) !important;
+}
+
+html.atcoder-workspace-dark .select2-results__option[aria-selected='true'] {
+  background-color: var(--aw-bg-active) !important;
+  color: var(--aw-text-strong) !important;
+}
+
+html.atcoder-workspace-dark .select2-results__option--highlighted[aria-selected] {
+  background-color: var(--aw-accent) !important;
+  color: #ffffff !important;
+}
+
+/* Buttons */
+html.atcoder-workspace-dark .btn-default {
+  background-color: var(--aw-bg-elevated) !important;
+  border-color: var(--aw-border) !important;
+  color: var(--aw-text) !important;
+  background-image: none !important;
+  text-shadow: none !important;
+}
+
+html.atcoder-workspace-dark .btn-default:hover,
+html.atcoder-workspace-dark .btn-default:focus,
+html.atcoder-workspace-dark .btn-default:active,
+html.atcoder-workspace-dark .btn-default.active {
+  background-color: var(--aw-bg-hover) !important;
+  border-color: #555555 !important;
+  color: #ffffff !important;
+}
+
+html.atcoder-workspace-dark .btn-primary {
+  background-color: #1f6feb !important;
+  border-color: #388bfd !important;
+  color: #ffffff !important;
+  background-image: none !important;
+}
+
+html.atcoder-workspace-dark .btn-primary:hover {
+  background-color: #388bfd !important;
+}
+
+html.atcoder-workspace-dark .btn-success {
+  background-color: #238636 !important;
+  border-color: #2ea043 !important;
+  color: #ffffff !important;
+  background-image: none !important;
+}
+
+html.atcoder-workspace-dark .btn-success:hover {
+  background-color: #2ea043 !important;
+}
+
+html.atcoder-workspace-dark .btn-warning {
+  background-color: #9e6a03 !important;
+  border-color: #bb8009 !important;
+  color: #ffffff !important;
+  background-image: none !important;
+}
+
+html.atcoder-workspace-dark .btn-danger {
+  background-color: #b62324 !important;
+  border-color: #da3633 !important;
+  color: #ffffff !important;
+  background-image: none !important;
+}
+
+/* Dropdowns, Modals, Popovers, Pagination */
+html.atcoder-workspace-dark .dropdown-menu {
+  background-color: var(--aw-bg-surface) !important;
+  border-color: var(--aw-border) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5) !important;
+}
+
+html.atcoder-workspace-dark .dropdown-menu > li > a {
+  color: var(--aw-text) !important;
+}
+
+html.atcoder-workspace-dark .dropdown-menu > li > a:hover,
+html.atcoder-workspace-dark .dropdown-menu > li > a:focus {
+  background-color: var(--aw-bg-hover) !important;
+  color: #ffffff !important;
+}
+
+html.atcoder-workspace-dark .dropdown-menu .divider {
+  background-color: var(--aw-border) !important;
+}
+
+html.atcoder-workspace-dark .modal-content,
+html.atcoder-workspace-dark .popover {
+  background-color: var(--aw-bg-surface) !important;
+  border-color: var(--aw-border) !important;
+  color: var(--aw-text) !important;
+}
+
+html.atcoder-workspace-dark .modal-header,
+html.atcoder-workspace-dark .modal-footer,
+html.atcoder-workspace-dark .popover-title {
+  background-color: var(--aw-bg-elevated) !important;
+  border-color: var(--aw-border) !important;
+  color: var(--aw-text-strong) !important;
+}
+
+html.atcoder-workspace-dark .close {
+  color: var(--aw-text) !important;
+  text-shadow: none !important;
+  opacity: 0.7;
+}
+
+html.atcoder-workspace-dark .pagination > li > a,
+html.atcoder-workspace-dark .pagination > li > span {
+  background-color: var(--aw-bg-surface) !important;
+  border-color: var(--aw-border) !important;
+  color: var(--aw-link) !important;
+}
+
+html.atcoder-workspace-dark .pagination > li > a:hover {
+  background-color: var(--aw-bg-hover) !important;
+}
+
+html.atcoder-workspace-dark .pagination > .active > a,
+html.atcoder-workspace-dark .pagination > .active > span {
+  background-color: var(--aw-accent) !important;
+  border-color: var(--aw-accent) !important;
+  color: #ffffff !important;
+}
+
+/* Alerts & Labels */
+html.atcoder-workspace-dark .alert-info {
+  background-color: var(--aw-info-bg) !important;
+  border-color: #2b5278 !important;
+  color: #9ecbff !important;
+}
+
+html.atcoder-workspace-dark .alert-success {
+  background-color: var(--aw-ac-bg) !important;
+  border-color: #2ea043 !important;
+  color: #7ee787 !important;
+}
+
+html.atcoder-workspace-dark .alert-warning {
+  background-color: var(--aw-wa-bg) !important;
+  border-color: #9e6a03 !important;
+  color: #e3b341 !important;
+}
+
+html.atcoder-workspace-dark .alert-danger {
+  background-color: var(--aw-err-bg) !important;
+  border-color: #b62324 !important;
+  color: #ffa198 !important;
+}
+
+html.atcoder-workspace-dark .label-success {
+  background-color: #2ea043 !important;
+}
+
+html.atcoder-workspace-dark .label-warning {
+  background-color: #bb8009 !important;
+}
+
+html.atcoder-workspace-dark .label-danger {
+  background-color: #da3633 !important;
+}
+
+/* Problem statements (#task-statement): MathJax & transparent diagrams */
+html.atcoder-workspace-dark #task-statement,
+html.atcoder-workspace-dark #task-statement p,
+html.atcoder-workspace-dark #task-statement li,
+html.atcoder-workspace-dark #task-statement var {
+  color: var(--aw-text);
+}
+
+html.atcoder-workspace-dark .MathJax,
+html.atcoder-workspace-dark mjx-container {
+  color: var(--aw-text-strong) !important;
+}
+
+/* Give problem-statement diagrams a subtle light backing so black-line transparent PNG/SVG remain legible */
+html.atcoder-workspace-dark #task-statement img {
+  background-color: rgba(255, 255, 255, 0.92);
+  border-radius: 4px;
+  padding: 2px;
+}
+
+html.atcoder-workspace-dark .btn-copy {
+  background-color: var(--aw-bg-elevated) !important;
+  border-color: var(--aw-border) !important;
+  color: var(--aw-text) !important;
+}
+
+/* Submission source code (Google Code Prettify) */
+html.atcoder-workspace-dark pre.prettyprint,
+html.atcoder-workspace-dark pre.prettyprint ol.linenums {
+  background-color: var(--aw-bg-surface) !important;
+  border-color: var(--aw-border) !important;
+  color: var(--aw-text) !important;
+}
+
+html.atcoder-workspace-dark pre.prettyprint li.L0,
+html.atcoder-workspace-dark pre.prettyprint li.L1,
+html.atcoder-workspace-dark pre.prettyprint li.L2,
+html.atcoder-workspace-dark pre.prettyprint li.L3,
+html.atcoder-workspace-dark pre.prettyprint li.L5,
+html.atcoder-workspace-dark pre.prettyprint li.L6,
+html.atcoder-workspace-dark pre.prettyprint li.L7,
+html.atcoder-workspace-dark pre.prettyprint li.L8 {
+  background-color: transparent !important;
+}
+
+html.atcoder-workspace-dark pre.prettyprint .pln {
+  color: #d4d4d4 !important;
+}
+html.atcoder-workspace-dark pre.prettyprint .com {
+  color: #6a9955 !important;
+}
+html.atcoder-workspace-dark pre.prettyprint .kwd {
+  color: #569cd6 !important;
+}
+html.atcoder-workspace-dark pre.prettyprint .str {
+  color: #ce9178 !important;
+}
+html.atcoder-workspace-dark pre.prettyprint .lit {
+  color: #b5cea8 !important;
+}
+html.atcoder-workspace-dark pre.prettyprint .typ {
+  color: #4ec9b0 !important;
+}
+html.atcoder-workspace-dark pre.prettyprint .pun {
+  color: #cccccc !important;
+}
+html.atcoder-workspace-dark pre.prettyprint .tag {
+  color: #569cd6 !important;
+}
+html.atcoder-workspace-dark pre.prettyprint .atn {
+  color: #9cdcfe !important;
+}
+html.atcoder-workspace-dark pre.prettyprint .atv {
+  color: #ce9178 !important;
+}
+
+/* Standings (#vue-standings) */
+html.atcoder-workspace-dark #vue-standings .standings-ac {
+  color: var(--aw-ac) !important;
+}
+
+html.atcoder-workspace-dark #vue-standings .standings-wa {
+  color: var(--aw-err) !important;
+}
+
+html.atcoder-workspace-dark #vue-standings .standings-frozen {
+  color: var(--aw-info) !important;
+}
+
+html.atcoder-workspace-dark #vue-standings .standings-score {
+  color: var(--aw-link) !important;
+}
+
+html.atcoder-workspace-dark #vue-standings .standings-fa {
+  background-color: rgba(63, 185, 80, 0.22) !important;
+}
+
+/* User rating colors adjusted for dark background legibility */
+html.atcoder-workspace-dark .user-unrated {
+  color: #d4d4d4 !important;
+}
+html.atcoder-workspace-dark .user-gray {
+  color: #9e9e9e !important;
+}
+html.atcoder-workspace-dark .user-brown {
+  color: #c68652 !important;
+}
+html.atcoder-workspace-dark .user-green {
+  color: #4ec96b !important;
+}
+html.atcoder-workspace-dark .user-cyan {
+  color: #4dd0e1 !important;
+}
+html.atcoder-workspace-dark .user-blue {
+  color: #5a8dee !important;
+}
+html.atcoder-workspace-dark .user-yellow {
+  color: #e6d04f !important;
+}
+html.atcoder-workspace-dark .user-orange {
+  color: #ffa040 !important;
+}
+html.atcoder-workspace-dark .user-red {
+  color: #ff6b6b !important;
+}
+
+/* User profile rating graph canvases (drawn for light background) */
+html.atcoder-workspace-dark canvas#ratingStatus,
+html.atcoder-workspace-dark canvas#ratingGraph {
+  background-color: rgba(255, 255, 255, 0.94);
+  border-radius: 6px;
+}
+
+/* Native CodeMirror fallback on AtCoder submit/custom-test pages */
+html.atcoder-workspace-dark .CodeMirror {
+  background-color: var(--aw-bg-surface) !important;
+  color: var(--aw-text) !important;
+  border-color: var(--aw-border) !important;
+}
+
+html.atcoder-workspace-dark .CodeMirror-gutters {
+  background-color: var(--aw-bg-elevated) !important;
+  border-right-color: var(--aw-border) !important;
+}
+
+html.atcoder-workspace-dark .CodeMirror-cursor {
+  border-left-color: #ffffff !important;
+}
+
+/* Native Ace Editor on AtCoder submit / custom-test pages */
+html.atcoder-workspace-dark .ace_editor {
+  background-color: var(--aw-bg-base) !important;
+  color: var(--aw-text) !important;
+  border: 1px solid var(--aw-border) !important;
+}
+
+html.atcoder-workspace-dark .ace_editor .ace_gutter {
+  background-color: var(--aw-bg-surface) !important;
+  color: var(--aw-text-muted) !important;
+  border-right: 1px solid var(--aw-border) !important;
+}
+
+html.atcoder-workspace-dark .ace_editor .ace_gutter-active-line {
+  background-color: var(--aw-bg-elevated) !important;
+  color: var(--aw-text-strong) !important;
+}
+
+html.atcoder-workspace-dark .ace_editor .ace_scroller {
+  background-color: var(--aw-bg-base) !important;
+}
+
+html.atcoder-workspace-dark .ace_editor .ace_active-line {
+  background-color: rgba(255, 255, 255, 0.04) !important;
+}
+
+html.atcoder-workspace-dark .ace_editor .ace_cursor {
+  color: #ffffff !important;
+  border-left-color: #ffffff !important;
+}
+
+html.atcoder-workspace-dark .ace_editor .ace_marker-layer .ace_selection {
+  background-color: #264f78 !important;
+}
+
+html.atcoder-workspace-dark .ace_editor .ace_print-margin {
+  background-color: var(--aw-border-subtle) !important;
+}
+
+html.atcoder-workspace-dark .ace_editor .ace_keyword,
+html.atcoder-workspace-dark .ace_editor .ace_storage {
+  color: #569cd6 !important;
+}
+
+html.atcoder-workspace-dark .ace_editor .ace_string {
+  color: #ce9178 !important;
+}
+
+html.atcoder-workspace-dark .ace_editor .ace_comment {
+  color: #6a9955 !important;
+}
+
+html.atcoder-workspace-dark .ace_editor .ace_constant.ace_numeric {
+  color: #b5cea8 !important;
+}
+
+html.atcoder-workspace-dark .ace_editor .ace_support.ace_type,
+html.atcoder-workspace-dark .ace_editor .ace_support.ace_class {
+  color: #4ec9b0 !important;
+}
+
+html.atcoder-workspace-dark .ace_editor .ace_variable,
+html.atcoder-workspace-dark .ace_editor .ace_identifier {
+  color: #d4d4d4 !important;
+}

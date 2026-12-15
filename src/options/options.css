@@ -18,18 +18,22 @@
   --transition: all 0.2s ease-in-out;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --primary-color: #e0e0e0;
-    --border-color: #444444;
-    --text-color: #e0e0e0;
-    --text-muted: #aaaaaa;
-    --bg-color: #121212;
-    --card-bg: #1e1e1e;
-    --secondary-color: #2a2a2a;
-    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
-    --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.3);
-  }
+html.dark-mode,
+body.dark-mode {
+  --primary-color: #d4d4d4;
+  --success-color: #3fb950;
+  --success-hover: #2ea043;
+  --danger-color: #f85149;
+  --danger-hover: #da3633;
+  --border-color: #3c3c3c;
+  --text-color: #d4d4d4;
+  --text-muted: #9d9d9d;
+  --bg-color: #1e1e1e;
+  --card-bg: #252526;
+  --secondary-color: #2d2d30;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
 }
 
 * {
@@ -142,10 +146,8 @@ body {
   background-color: rgba(0, 0, 0, 0.02);
 }
 
-@media (prefers-color-scheme: dark) {
-  .card-header {
-    background-color: rgba(255, 255, 255, 0.02);
-  }
+body.dark-mode .card-header {
+  background-color: rgba(255, 255, 255, 0.03);
 }
 
 .card-header h2 {
@@ -340,10 +342,8 @@ input:checked + .slider:before {
   background-color: rgba(0, 0, 0, 0.01);
 }
 
-@media (prefers-color-scheme: dark) {
-  .settings-sidebar h3 {
-    background-color: rgba(255, 255, 255, 0.01);
-  }
+body.dark-mode .settings-sidebar h3 {
+  background-color: rgba(255, 255, 255, 0.02);
 }
 
 .info-card .card-body,
@@ -446,11 +446,9 @@ input:checked + .slider:before {
     visibility 0.3s;
 }
 
-@media (prefers-color-scheme: dark) {
-  .toast {
-    background-color: #e0e0e0;
-    color: #121212;
-  }
+body.dark-mode .toast {
+  background-color: #d4d4d4;
+  color: #1e1e1e;
 }
 
 .toast.show {
@@ -628,10 +626,8 @@ input:checked + .slider:before {
   background-color: rgba(0, 0, 0, 0.02);
 }
 
-@media (prefers-color-scheme: dark) {
-  .snippets-table th {
-    background-color: rgba(255, 255, 255, 0.02);
-  }
+body.dark-mode .snippets-table th {
+  background-color: rgba(255, 255, 255, 0.03);
 }
 
 .snippets-table .col-lang {
@@ -678,10 +674,8 @@ input:checked + .slider:before {
   gap: 8px;
 }
 
-@media (prefers-color-scheme: dark) {
-  .support-header {
-    background-color: rgba(255, 255, 255, 0.01);
-  }
+body.dark-mode .support-header {
+  background-color: rgba(255, 255, 255, 0.02);
 }
 
 .support-header h3 {
@@ -771,10 +765,8 @@ input:checked + .slider:before {
   background-color: rgba(0, 0, 0, 0.01);
 }
 
-@media (prefers-color-scheme: dark) {
-  .feedback-links {
-    background-color: rgba(255, 255, 255, 0.01);
-  }
+body.dark-mode .feedback-links {
+  background-color: rgba(255, 255, 255, 0.02);
 }
 
 .feedback-link-item {
