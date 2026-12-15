@@ -20,6 +20,11 @@ body.atcoder-workspace-active {
   position: static !important;
 }
 
+/* Keep AtCoder's native server timer visible above split workspace (preserving native click-to-fade) */
+.atcoder-workspace-active #fixed-server-timer {
+  z-index: 10001 !important;
+}
+
 /* Base Wrapper - Default block behavior when collapsed */
 #atcoder-workspace-wrapper {
   width: 100%;

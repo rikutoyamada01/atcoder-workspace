@@ -130,14 +130,20 @@ html.atcoder-workspace-dark .info-link:hover {
   color: var(--aw-link-hover) !important;
 }
 
+/* Replicate AtCoder's digital clock frame (160x80, rounded top bezel, recessed LCD) without overriding opacity */
 html.atcoder-workspace-dark #fixed-server-timer,
 html.atcoder-workspace-dark .contest-timer {
-  background-image: none !important;
-  background-color: var(--aw-bg-surface) !important;
-  border: 1px solid var(--aw-border) !important;
-  border-radius: 6px !important;
-  color: var(--aw-text) !important;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5) !important;
+  background-image: linear-gradient(180deg, #272729 0%, #1c1c1e 100%) !important;
+  background-color: #1f1f21 !important;
+  border: 6px solid #3d3d40 !important;
+  border-bottom: none !important;
+  border-radius: 12px 12px 0 0 !important;
+  box-sizing: border-box !important;
+  padding: 14px 0 !important;
+  color: #d4d4d4 !important;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.75),
+    0 -2px 10px rgba(0, 0, 0, 0.5) !important;
 }
 
 html.atcoder-workspace-dark #scroll-page-top {
