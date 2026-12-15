@@ -112,6 +112,11 @@ describe('Dark Mode CSS Coverage', () => {
     expect(css).toMatch(/#task-statement img/);
     expect(css).toMatch(/pre\.prettyprint/);
     expect(css).toMatch(/#vue-standings/);
+    expect(css).toMatch(/\.insert-participant-box/);
+    expect(css).toMatch(/\.info-card/);
+    expect(css).toMatch(/#fixed-server-timer/);
+    expect(css).toMatch(/\.ace_editor/);
+    expect(css).toMatch(/\.select2-container\s+\.select2-selection--single/);
   });
 
   test('editor.css includes dark mode styles for toolbar and console panel', () => {
